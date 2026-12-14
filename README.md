@@ -45,7 +45,7 @@
 ---
 
 <p align="center">
-&#x20; <strong>© 2026 CodeWorld\</strong>
+&#x20; <strong>© 2026 CodeWorld</strong>
 &#x20; <br>
-&#x20; <em>Створено з інтересом до програмування 💚\</em>
+&#x20; <em>Створено з інтересом до програмування 💚</em>
 </p>
