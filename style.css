@@ -1,0 +1,541 @@
+/* Загальні налаштування */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    padding-top: 70px;
+    overflow-x: hidden; /* Захист від паразитних горизонтальних вильотів */
+}
+
+/* Глобальні гумові мультимедійні елементи */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+table {
+    max-width: 100%;
+    width: 100%;
+}
+
+/* Семантичні елементи HTML5 */
+header,
+nav,
+main,
+section,
+article,
+aside,
+footer {
+    display: block;
+}
+
+/* Шапка сайту */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 70px;
+    background-color: #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    min-height: 70px;
+    margin: 0 auto;
+    padding: 10px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Навігаційне меню */
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.nav-list a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease, color 0.3s ease,
+                text-shadow 0.3s ease;
+}
+
+.nav-list a:hover {
+    background-color: #475569;
+    color: #86efac;
+    text-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+/* Анімована лінія під посиланням */
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 2px;
+    background-color: #22c55e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-list a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Hero-секція: лінійний градієнт і білий текст */
+.hero-section {
+    background: linear-gradient(135deg, #14532d 0%, #166534 50%, #15803d 100%);
+    color: #ffffff;
+}
+
+.hero-section h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Загальне оформлення секцій */
+.section {
+    padding: 60px 20px;
+    scroll-margin-top: 80px;
+}
+
+.section-gray {
+    background-color: #f1f5f9;
+}
+
+.content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* Довідковий блок */
+.info-note {
+    margin-top: 25px;
+    padding: 18px 20px;
+    background: radial-gradient(circle at top left, #f0fdf4, #dcfce7);
+    color: #14532d;
+    border-left: 4px solid #16a34a;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.info-note h3 {
+    margin-bottom: 8px;
+}
+
+.info-note p {
+    margin-bottom: 0;
+}
+
+/* Картки можливостей: CSS Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    position: relative;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease, color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+/* Бейдж */
+.badge {
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background-color: #ef4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Галерея */
+.grid-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.grid-gallery img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s ease-out;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.grid-gallery_1photo {
+    max-width: 200px;
+}
+
+/* Посилання в секції контактів */
+.contact-link {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.contact-link:hover {
+    background-color: #1d4ed8;
+}
+
+/* Форма зворотного зв'язку */
+#feedback form {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Мітки полів */
+#feedback form > label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* Поля введення */
+#feedback input:not([type="radio"]):not([type="checkbox"]),
+#feedback select,
+#feedback textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+    background-color: white;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+#feedback textarea {
+    resize: vertical;
+}
+
+/* Стан фокусу */
+#feedback input:focus,
+#feedback select:focus,
+#feedback textarea:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06),
+                0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Радіокнопки та чекбокс */
+#feedback input[type="radio"],
+#feedback input[type="checkbox"] {
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.radio-group {
+    border: none;
+    margin: 5px 0 20px;
+}
+
+.radio-group legend {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.radio-option label,
+.form-consent label {
+    cursor: pointer;
+}
+
+/* Згода на обробку даних */
+#feedback .form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+#feedback .form-consent input {
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+/* Кнопка відправлення */
+#feedback button[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 44px; /* WCAG Touch Target */
+    padding: 12px;
+    background-image: linear-gradient(to right, #166534, #22c55e);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease, color 0.3s ease;
+}
+
+#feedback button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(22, 101, 52, 0.35);
+}
+
+#feedback button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+#feedback button[type="submit"]:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Підвал сайту */
+.site-footer {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.site-footer p {
+    margin: 0 0 8px;
+}
+
+/* Плаваюча кнопка повернення вгору */
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 50px;
+    height: 50px;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease, color 0.3s ease;
+}
+
+.back-to-top:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-4px);
+}
+
+/* Посилання для переходу до основного вмісту */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    padding: 10px 14px;
+    background-color: white;
+    color: #1e293b;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* МЕДІАЗАПИТИ */
+
+/* Крок 3. Адаптація під планшети (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+    .features-grid,
+    .grid-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 50px 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* Крок 4. Мобільна оптимізація під смартфони (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    body {
+        padding-top: 120px; /* Компенсація висоти дворядкового хедера */
+    }
+
+    html {
+        scroll-padding-top: 130px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .nav-list a {
+        padding: 6px 10px;
+        font-size: 14px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+
+    .features-grid,
+    .grid-gallery {
+        grid-template-columns: 1fr; /* Одноколонковий макет */
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    #feedback form {
+        padding: 20px 15px;
+    }
+
+    .contact-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Крок 5. Тонке доведення для компактних екранів (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    .section {
+        padding: 40px 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    #feedback form {
+        padding: 15px 12px;
+    }
+
+    /* Зменшення та зручне позиціонування плаваючої кнопки */
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
